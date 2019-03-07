@@ -45,3 +45,28 @@ Grants amount of card cardName to a user given by their discordID.
 `mechanics.getBal( str discordID )`
 
 Returns `int` of player's money.
+
+`mechanics.grantMoney( str discordID, int amt )`
+
+Grants amt of the currency to the player by their Discord ID.
+
+`mechanics.getPacks( str discordID )`
+
+returns `int` of player's number of packs.
+
+`mechanics.grantPacks( str discordID, int amt )`
+
+Grants amt of packs to the player by their Discord ID.
+
+`mechanics.damage( Player ply, int amt )`
+
+Damages the player by amt, calling triggers and checking for death.
+
+`mechanics.heal( Player ply, int amt )`
+
+Heals the player by amt, calling triggers and checking for death.
+
+`mechanics.gameTrigger( str trigger, Player ply, any data )`
+
+trigger field should be "HEAL", "DAMAGE", "BURN", "MILL", "SAC", "NODESPAWN", or "PLAYED_CARD" depending on what you want to spoof the trigger of. dataPassed is the heal/damage amount, list of burned cards, milled card, sacrificed node, spawned node, or the played card (all their names as strings).
+playerObj is the player who was affected. ONLY the opponent player's nodes will trigger.
