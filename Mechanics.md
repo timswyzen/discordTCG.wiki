@@ -68,7 +68,7 @@ Damages the player by amt, calling triggers and checking for death.
 
 Heals the player by amt, calling triggers and checking for death.
 
-`mechanics.gameTrigger( str trigger, Player ply, any data )`
+`mechanics.add_to_trigger_queue( str trigger, Player ply, any data )`
 
 trigger field should be "HEAL", "DAMAGE", "BURN", "MILL", "SAC", "NODESPAWN", or "PLAYED_CARD" depending on what you want to spoof the trigger of. dataPassed is the heal/damage amount, list of burned cards, milled card, sacrificed node, spawned node, or the played card (all their names as strings).
 playerObj is the player who was affected. ONLY the opponent player's nodes will trigger.
