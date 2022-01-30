@@ -1,5 +1,7 @@
 The mechanics library is a set of functions that are used often in designing cards (or some other purposes). This is documentation on how to use it. Remember to `import mechanics` if you'd like to use these.
 
+To note: Any mechanics that affect the match (like healing, nodes, etc) require `yield from` before them. 
+
 ## Functions
 
 `mechanics.getPlyData( discordUser ply )`
