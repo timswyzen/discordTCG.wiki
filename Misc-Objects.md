@@ -36,7 +36,7 @@
 
 `node.name`, `node.desc`
 
--
+Name and description of the node
 
 `node.func`
 
@@ -62,4 +62,6 @@ Possible triggers: "HEAL", "DAMAGE", "BURN", "MILL", "SAC", "NODESPAWN", "PLAYED
 
 `node.triggerFunc`
 
-`function` - the function that occurs when the Node is triggered
+`function` - the function that occurs when the Node is triggered.
+
+If there's a condition in the trigger function (e.g., only trigger for the opponent), make sure to `return False` if the condition is not met.
