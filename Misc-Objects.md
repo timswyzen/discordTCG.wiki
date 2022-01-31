@@ -42,26 +42,35 @@ Name and description of the node
 
 `function` - the function that occurs at the start of a player's turn if they control the Node
 
-`node.spawnFunc`
-
-`function` - the function that occurs when the Node is spawned
-
 `node.energy`
 
 `int` - energy cost of the Node
 
-`node.deathFunc`
+`node.funcs`
 
-`function` - the function that occurs when the Node is sacrificed or destroyed
+`List[NodeFunction]` - A list of functions that the Node has. For example:
 
-`node.triggerType`
+```
+async def damage_func(ply, enemy, dataPassed, affectedPlayer):
+    # dataPassed is damage dealt
+    if affectedPlayer == "enemy":
+        await mechanics.heal(ply, dataPassed)
+    else:
+        return False
 
-`str` - when the Node's triggered function is triggered. 
 
-Possible triggers: "HEAL", "DAMAGE", "BURN", "MILL", "SAC", "NODESPAWN", "PLAYED_CARD"
+FUNC_LIST = [
+    NodeFunction(
+        func=damage_func,
+        trigger_type="DAMAGE"
+    )
+]
 
-`node.triggerFunc`
+addNode(NAME, DESC, ENERGY, FUNC_LIST)
+```
 
-`function` - the function that occurs when the Node is triggered.
+Possible triggers: "HEAL", "DAMAGE", "BURN", "MILL", "SAC", "NODESPAWN", "PLAYED_CARD", "TURN_START", "ETB", "LTB"
+
+"ETB" and "LTB" are handled in separate functions than any other triggers; they do not get passed any data.
 
 If there's a condition in the trigger function (e.g., only trigger for the opponent), make sure to `return False` if the condition is not met.
